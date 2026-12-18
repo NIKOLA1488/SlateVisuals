@@ -25,25 +25,9 @@
 
 > Примечание: в 1.21.11 Fabric API вернул `WorldRenderEvents` с разделением extract/render — к нему удобно подключать батч-отрисовку из `HitParticlesModule.pool` и `JumpCirclesModule.rings`, чтобы рисовать все частицы и кольца за один draw call.
 
----
-### 👥 Контрибьюторы
+## 👥 Контрибьюторы
 
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://github.com">
-        <img src="https://github.com" width="80px;" alt="NIKOLA1488"/><br />
-        <sub><b>NIKOLA1488</b></sub>
-      </a><br />
-      <sub>Разработчик</sub>
-    </td>
-    <td align="center">
-      <a href="https://github.com">
-        <img src="https://githubusercontent.com" width="80px;" alt="Gemini Code Assist"/><br />
-        <sub><b>Gemini Code Assist</b></sub>
-      </a><br />
-      <sub>AI Ассистент</sub>
-    </td>
-  </tr>
-</table>
+| [<img src="./avatar.png" width="100px;"/><br /><sub><b>NIKOLA1488</b></sub>](https://github.com)<br />Разработчик | [<img src="https://githubusercontent.com" width="100px;"/><br /><sub><b>Gemini Code Assist</b></sub>](https://github.com)<br />AI Ассистент |
+| :---: | :---: |
+
 
