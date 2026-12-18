@@ -11,6 +11,9 @@ import dev.slate.visuals.core.setting.SliderSetting;
 import dev.slate.visuals.render.Palette;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
@@ -19,7 +22,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * HappyVisual-inspired menu for Slate Visuals 0.2.0:
+ * HappyVisual-inspired menu for Slate Visuals 0.2.0 (Minecraft 1.21.11 Mojang mappings):
  * - Category tabs (All / World / Combat / HUD / UI)
  * - Live search typing + Tab to expand first match
  * - LMB: toggle, RMB: inline settings drawer, MMB: hotkey bind
@@ -34,13 +37,13 @@ public final class SlateScreen extends Screen {
     private final ConfigManager config;
 
     private String search = "";
-    private Category activeCategory = null; // null = All
+    private Category activeCategory = null;
     private int scrollOffset = 0;
     private Module expandedModule = null;
     private Module bindingModule = null;
     private SliderSetting draggingSlider = null;
     private int dragSliderX = 0;
-    private int dragSliderW = 84;
+    private int dragSliderW = 72;
 
     public SlateScreen(ModuleManager modules, ConfigManager config) {
         super(Component.literal("Slate Visuals"));
@@ -87,18 +90,14 @@ public final class SlateScreen extends Screen {
 
         g.fill(px, py, px + PANEL_W, py + PANEL_H, t.bg);
         g.renderOutline(px, py, PANEL_W, PANEL_H, t.border);
-
-        // Top accent bar
         g.fill(px, py, px + PANEL_W, py + 2, t.accent);
 
-        // Header + live search
         g.drawString(this.font, "SLATE VISUALS", px + 12, py + 11, t.text, false);
         String hint = search.isEmpty() ? "Type to search · Tab opts" : search;
         int hintColor = search.isEmpty() ? t.muted : t.accent;
         g.drawString(this.font, hint, px + PANEL_W - 12 - this.font.width(hint), py + 11, hintColor, false);
         g.fill(px, py + 27, px + PANEL_W, py + 28, t.border);
 
-        // Category tabs row
         int tabX = px + 10;
         int tabY = py + 33;
         tabX = drawTab(g, tabX, tabY, "All", activeCategory == null, t, mouseX, mouseY, cx, cy, scale);
@@ -107,7 +106,6 @@ public final class SlateScreen extends Screen {
         }
         g.fill(px, py + 53, px + PANEL_W, py + 54, t.border);
 
-        // Scrollable module cards region
         int listTop = py + 59;
         int listBottom = py + PANEL_H - 28;
         int contentH = computeContentHeight();
@@ -178,7 +176,6 @@ public final class SlateScreen extends Screen {
             }
         }
 
-        // Bottom bar
         g.fill(px, py + PANEL_H - 26, px + PANEL_W, py + PANEL_H - 25, t.border);
         g.drawString(this.font, "LMB toggle · RMB opts · MMB bind · Scroll", px + 10, py + PANEL_H - 17, t.muted, false);
 
@@ -220,14 +217,17 @@ public final class SlateScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mx, double my, int button) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mx = event.x();
+        double my = event.y();
+        int button = event.button();
+
         float scale = config.getGuiScale();
         float cx = this.width / 2.0f;
         float cy = this.height / 2.0f;
         int px = (this.width - PANEL_W) / 2;
         int py = (this.height - PANEL_H) / 2;
 
-        // Category tab clicks
         int tabX = px + 10;
         int tabY = py + 33;
         int allW = this.font.width("All") + 14;
@@ -247,7 +247,6 @@ public final class SlateScreen extends Screen {
             tabX += cw + 5;
         }
 
-        // Theme switch chip
         Palette.Theme t = config.getTheme();
         String themeTxt = "Theme: " + t.label;
         int tw = this.font.width(themeTxt) + 12;
@@ -306,26 +305,26 @@ public final class SlateScreen extends Screen {
                 y += 4;
             }
         }
-        return super.mouseClicked(mx, my, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
-    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+    public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
         if (draggingSlider != null) {
-            updateSlider(mx, this.width / 2.0f, config.getGuiScale());
+            updateSlider(event.x(), this.width / 2.0f, config.getGuiScale());
             return true;
         }
-        return super.mouseDragged(mx, my, button, dx, dy);
+        return super.mouseDragged(event, dx, dy);
     }
 
     @Override
-    public boolean mouseReleased(double mx, double my, int button) {
+    public boolean mouseReleased(MouseButtonEvent event) {
         if (draggingSlider != null) {
             draggingSlider = null;
             config.save();
             return true;
         }
-        return super.mouseReleased(mx, my, button);
+        return super.mouseReleased(event);
     }
 
     private void updateSlider(double mx, float cx, float scale) {
@@ -337,7 +336,7 @@ public final class SlateScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
-        if (hasControlDown()) {
+        if (this.minecraft != null && this.minecraft.hasControlDown()) {
             config.setGuiScale(config.getGuiScale() + (float) sy * 0.08f);
             config.save();
             return true;
@@ -347,7 +346,8 @@ public final class SlateScreen extends Screen {
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(KeyEvent event) {
+        int keyCode = event.key();
         if (bindingModule != null) {
             if (keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_DELETE) {
                 bindingModule.setKeyBind(-1);
@@ -370,17 +370,18 @@ public final class SlateScreen extends Screen {
             }
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(event);
     }
 
     @Override
-    public boolean charTyped(char codePoint, int modifiers) {
+    public boolean charTyped(CharacterEvent event) {
+        int codePoint = event.codepoint();
         if (bindingModule == null && codePoint >= 32 && search.length() < 24) {
-            search += codePoint;
+            search += (char) codePoint;
             scrollOffset = 0;
             return true;
         }
-        return super.charTyped(codePoint, modifiers);
+        return super.charTyped(event);
     }
 
     @Override
