@@ -10,6 +10,9 @@ import dev.slate.visuals.core.setting.SliderSetting;
 import dev.slate.visuals.render.Palette;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
@@ -168,7 +171,11 @@ public final class SlateScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mx, double my, int button) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mx = event.x();
+        double my = event.y();
+        int button = event.button();
+
         float scale = config.getGuiScale();
         float cx = this.width / 2.0f;
         float cy = this.height / 2.0f;
@@ -232,26 +239,26 @@ public final class SlateScreen extends Screen {
                 y += 4;
             }
         }
-        return super.mouseClicked(mx, my, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
-    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+    public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
         if (draggingSlider != null) {
-            updateSlider(mx, this.width / 2.0f, config.getGuiScale());
+            updateSlider(event.x(), this.width / 2.0f, config.getGuiScale());
             return true;
         }
-        return super.mouseDragged(mx, my, button, dx, dy);
+        return super.mouseDragged(event, dx, dy);
     }
 
     @Override
-    public boolean mouseReleased(double mx, double my, int button) {
+    public boolean mouseReleased(MouseButtonEvent event) {
         if (draggingSlider != null) {
             draggingSlider = null;
             config.save();
             return true;
         }
-        return super.mouseReleased(mx, my, button);
+        return super.mouseReleased(event);
     }
 
     private void updateSlider(double mx, float cx, float scale) {
@@ -263,7 +270,7 @@ public final class SlateScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
-        if (hasControlDown()) {
+        if (this.minecraft != null && this.minecraft.hasControlDown()) {
             config.setGuiScale(config.getGuiScale() + (float) sy * 0.08f);
             config.save();
             return true;
@@ -272,7 +279,8 @@ public final class SlateScreen extends Screen {
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(KeyEvent event) {
+        int keyCode = event.key();
         if (bindingModule != null) {
             if (keyCode == GLFW.GLFW_KEY_ESCAPE || keyCode == GLFW.GLFW_KEY_DELETE) {
                 bindingModule.setKeyBind(-1);
@@ -294,16 +302,17 @@ public final class SlateScreen extends Screen {
             }
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(event);
     }
 
     @Override
-    public boolean charTyped(char codePoint, int modifiers) {
+    public boolean charTyped(CharacterEvent event) {
+        int codePoint = event.codepoint();
         if (bindingModule == null && codePoint >= 32 && search.length() < 24) {
-            search += codePoint;
+            search += (char) codePoint;
             return true;
         }
-        return super.charTyped(codePoint, modifiers);
+        return super.charTyped(event);
     }
 
     @Override
