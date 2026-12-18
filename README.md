@@ -27,5 +27,23 @@
 
 ---
 ### 👥 Контрибьюторы
-[![NIKOLA1488](https://shields.io)](https://github.com)
-![Gemini Code Assist](https://shields.io)
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com">
+        <img src="https://github.com" width="80px;" alt="NIKOLA1488"/><br />
+        <sub><b>NIKOLA1488</b></sub>
+      </a><br />
+      <sub>Разработчик</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com">
+        <img src="https://githubusercontent.com" width="80px;" alt="Gemini Code Assist"/><br />
+        <sub><b>Gemini Code Assist</b></sub>
+      </a><br />
+      <sub>AI Ассистент</sub>
+    </td>
+  </tr>
+</table>
+
