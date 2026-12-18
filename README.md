@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36542008/README.md)
 # Slate Visuals (Minecraft 1.21.11 · Fabric)
 
 Минималистичная база клиентских визуалов под **Minecraft 1.21.11** (Fabric Loader `0.18.1`, Fabric API `0.139.4+1.21.11`, официальные маппинги Mojang, Java 21).

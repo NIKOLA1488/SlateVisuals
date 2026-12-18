@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "slatevisuals",
+  "version": "${version}",
+  "name": "Slate Visuals",
+  "description": "Lightweight, clean PvP visuals for Minecraft 1.21.11 with HappyVisual-inspired HUD, modules, themes, and zero-allocation pools.",
+  "authors": ["Slate"],
+  "license": "MIT",
+  "icon": "assets/slatevisuals/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.slate.visuals.SlateVisualsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
