@@ -24,3 +24,8 @@
 4. В игре нажми `Right Shift` (можно перебиндить в настройках управления).
 
 > Примечание: в 1.21.11 Fabric API вернул `WorldRenderEvents` с разделением extract/render — к нему удобно подключать батч-отрисовку из `HitParticlesModule.pool` и `JumpCirclesModule.rings`, чтобы рисовать все частицы и кольца за один draw call.
+
+---
+### 👥 Контрибьюторы
+[![NIKOLA1488](https://shields.io)](https://github.com)
+![Gemini Code Assist](https://shields.io)
