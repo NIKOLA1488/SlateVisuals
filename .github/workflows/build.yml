@@ -13,24 +13,38 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout repository
+        run: |
+          git clone --depth 1 --branch "${{ github.ref_name }}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '21'
-      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14'
-      - run: gradle build --no-daemon
-      - run: |
+
+      - name: Build JAR
+        run: gradle build --no-daemon
+
+      - name: Collect release JAR
+        run: |
           mkdir -p dist
           cp build/libs/slatevisuals-*.jar dist/
           rm -f dist/*-sources.jar dist/*-dev.jar
-      - uses: actions/upload-artifact@v4
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
         with:
           name: SlateVisuals-jar
           path: dist/*.jar
-      - if: startsWith(github.ref, 'refs/tags/v')
+
+      - name: Publish GitHub Release (on v* tag)
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*.jar
