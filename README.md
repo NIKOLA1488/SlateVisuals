@@ -6,12 +6,13 @@
 
 Dynamic Island со Spotify и текстами песен, 38 модулей, 7 тёмных тем, HUD-редактор, чат-команды и эффекты мира (времена года, полярное сияние, небесные фонарики, Kill Effects с дроном/метеором).
 
-[https://img.shields.io/badge/Minecraft-1.21.11-5D9C59?style=for-the-badge&logo=minecraft&logoColor=white]
-[https://img.shields.io/badge/Fabric-0.18.1+-DBD0B4?style=for-the-badge]
-[https://img.shields.io/badge/Mod-v1.0.3-00B4D8?style=for-the-badge]
-[https://img.shields.io/badge/Launcher-v8.5.2-6366F1?style=for-the-badge]
-[https://img.shields.io/badge/Java-21+-ED8B00?style=for-the-badge]
-[https://img.shields.io/badge/License-MIT-4B5563?style=for-the-badge]
+<img src="https://img.shields.io/badge/Minecraft-1.21.11-5D9C59?style=for-the-badge&logo=minecraft&logoColor=white" alt="Minecraft 1.21.11" />
+<img src="https://img.shields.io/badge/Fabric-0.18.1%2B-DBD0B4?style=for-the-badge" alt="Fabric 0.18.1+" />
+<img src="https://img.shields.io/badge/Mod-v1.0.3-00B4D8?style=for-the-badge" alt="Mod v1.0.3" />
+<img src="https://img.shields.io/badge/Launcher-v8.5.2-6366F1?style=for-the-badge" alt="Launcher v8.5.2" />
+<img src="https://img.shields.io/badge/Java-21%2B-ED8B00?style=for-the-badge" alt="Java 21+" />
+<img src="https://img.shields.io/badge/License-MIT-4B5563?style=for-the-badge" alt="License MIT" />
+
 
 <br />
 
