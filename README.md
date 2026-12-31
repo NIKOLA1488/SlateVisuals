@@ -3,6 +3,7 @@
 Лёгкий клиентский PvP-мод с визуалами для **Minecraft 1.21.11 (Fabric)**, вдохновлённый HappyVisual. Включает Dynamic Island с поддержкой Spotify, крутящийся нож-бабочку в стиле CS, 14 модулей и 6 тёмных тем оформления.
 
 
+[[https://img.shields.io/badge/☕_Купить_мне_кофе-F57507?style=for-the-badge]](https://www.donationalerts.com/r/chochoch)
 
 
 
