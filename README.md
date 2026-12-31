@@ -3,7 +3,12 @@
 Лёгкий клиентский PvP-мод с визуалами для **Minecraft 1.21.11 (Fabric)**, вдохновлённый HappyVisual. Включает Dynamic Island с поддержкой Spotify, крутящийся нож-бабочку в стиле CS, 14 модулей и 6 тёмных тем оформления.
 
 
-[[https://img.shields.io/badge/☕_Купить_мне_кофе-F57507?style=for-the-badge]](https://www.donationalerts.com/r/chochoch)
+<a href="https://www.donationalerts.com/r/chochoch">
+  <img src="https://img.shields.io/badge/%D0%9A%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%BC%D0%BD%D0%B5%20%D0%BA%D0%BE%D1%84%D0%B5-F57507?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Купить мне кофе" />
+</a>
+
+[https://www.donationalerts.com/r/chochoch](https://www.donationalerts.com/r/chochoch)
+
 
 
 
